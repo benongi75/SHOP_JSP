@@ -1,0 +1,10 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%
+  // Generate CSRF token if missing
+  String CSRF_SESSION_KEY = "_csrf_token";
+  String csrf = (String)session.getAttribute(CSRF_SESSION_KEY);
+  if (csrf == null) {
+      csrf = java.util.UUID.randomUUID().toString();
+      session.setAttribute(CSRF_SESSION_KEY, csrf);
+  }
+%>

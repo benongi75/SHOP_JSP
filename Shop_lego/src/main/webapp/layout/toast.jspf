@@ -1,0 +1,30 @@
+<%
+  String toastMsg = (String)session.getAttribute("_toast");
+  String toastType = (String)session.getAttribute("_toast_type");
+  if (toastMsg != null) {
+    session.removeAttribute("_toast");
+    session.removeAttribute("_toast_type");
+%>
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+    <div id="liveToast" class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto"><%= toastType==null?"알림":toastType %></strong>
+        <small>now</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">
+        <%= toastMsg %>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var el = document.getElementById('liveToast');
+        if (el) {
+          try { new bootstrap.Toast(el).show(); } catch(e) {}
+        }
+      })();
+    </script>
+  </div>
+<%
+  }
+%>
